@@ -1,0 +1,12 @@
+
+Hiện tại em đang xây dựng một tool để phân tích source code và sinh ra knowledge graph phục vụ các bài toán như impact analysis, code map, dependency tracing cho backend code (hiện tập trung vào Java). 
+Code được phân tích thành các node đại diện cho class, method, cũng như các quan hệ như HAS, USE, EXTEND, IMPLEMENT, CALL… 
+Phía giải pháp, em dùng tree-sitter để parse cấu trúc, kết hợp Language Server Protocol (LSP) để xác định quan hệ inheritance, implement, data type, method definition,... 
+Đối với các method là API, job, event handler, em dùng regexregex để nhận diện entry-point. 
+Với dạng annotation based thì ổn nhưng gặp khó khi xử lý các dạng dynamic như event bus, callback, hoặc reflection thì khá phức tạptạp.
+Các quan hệ phức tạp như publish/subscribe qua Kafka hoặc callback em đang phải viết rule riêng, tuy nhiên xử lý chưa đủ coverage, đặc biệt khi cấu trúc dynamic hoặc config ngoài code (xml, annotation) thay đổi nhiều. 
+Annotation/config ngoài code em gom thành các node riêng và mapping vào graph. 
+Em thấy phần lớn việc phân tích static đã có giải pháp tốt, nhưng ví dụ như dạng kafka pulish event, reflection,... gặp giới hạn. 
+Mong anh cho em những đánh giá và góp ý để hoàn thiện ý tưởng ạ
+Em cảm ơn anh
+
