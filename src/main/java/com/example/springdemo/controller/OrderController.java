@@ -1,5 +1,7 @@
 package com.example.springdemo.controller;
 
+import com.example.springdemo.annotation.LogExecutionTime;
+import com.example.springdemo.dto.CreateOrderRequestDTO;
 import com.example.springdemo.entity.Order;
 import com.example.springdemo.service.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +22,7 @@ public class OrderController {
     private final OrderService orderService;
     
     @PostMapping
-    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequest request) {
+    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequestDTO request) {
         log.info("Creating order for user: {} with products: {}", request.getUserId(), request.getProductIds());
         
         try {
@@ -95,22 +97,5 @@ public class OrderController {
         Optional<Order> order = orderService.getOrderByNumber(orderNumber);
         return order.map(ResponseEntity::ok)
                    .orElse(ResponseEntity.notFound().build());
-    }
-    
-    // Inner class for request DTO
-    public static class CreateOrderRequest {
-        private Long userId;
-        private List<Long> productIds;
-        private List<Integer> quantities;
-        
-        // Getters and setters
-        public Long getUserId() { return userId; }
-        public void setUserId(Long userId) { this.userId = userId; }
-        
-        public List<Long> getProductIds() { return productIds; }
-        public void setProductIds(List<Long> productIds) { this.productIds = productIds; }
-        
-        public List<Integer> getQuantities() { return quantities; }
-        public void setQuantities(List<Integer> quantities) { this.quantities = quantities; }
     }
 }

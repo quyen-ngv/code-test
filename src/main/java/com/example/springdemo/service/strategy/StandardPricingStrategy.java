@@ -1,5 +1,6 @@
 package com.example.springdemo.service.strategy;
 
+import com.example.springdemo.annotation.LogExecutionTime;
 import com.example.springdemo.entity.Order;
 import com.example.springdemo.entity.User;
 import org.springframework.stereotype.Component;
@@ -10,6 +11,7 @@ import java.math.BigDecimal;
 public class StandardPricingStrategy implements PricingStrategy {
     
     @Override
+    @LogExecutionTime
     public BigDecimal calculatePrice(Order order, User user) {
         return order.getTotalAmount();
     }

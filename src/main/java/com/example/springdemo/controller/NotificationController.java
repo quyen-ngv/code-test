@@ -84,7 +84,7 @@ public class NotificationController {
     }
     
     // Inner class for request DTO
-    public static class CreateNotificationRequest {
+    public static class  CreateNotificationRequest {
         private Long userId;
         private String title;
         private String message;

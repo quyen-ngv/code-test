@@ -1,5 +1,6 @@
 package com.example.springdemo.service;
 
+import com.example.springdemo.annotation.LogExecutionTime;
 import com.example.springdemo.entity.Notification;
 import com.example.springdemo.entity.Order;
 import com.example.springdemo.entity.User;
@@ -22,7 +23,8 @@ public class NotificationService {
     private final KafkaTemplate<String, Object> kafkaTemplate;
     
     @Transactional
-    public Notification createNotification(User user, String title, String message, 
+    @LogExecutionTime
+    public Notification createNotification(User user, String title, String message,
                                          Notification.NotificationType type, String metadata) {
         log.info("Creating notification for user: {}", user.getId());
         
